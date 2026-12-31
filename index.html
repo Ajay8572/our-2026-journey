@@ -494,13 +494,396 @@
     }
 
     .welcome-hint {
-      margin-top: 22px;
+      margin-top: 20px;
       font-size: 0.73rem;
       font-weight: 300;
       letter-spacing: 0.08em;
       color: var(--text-muted);
       opacity: 0;
       animation: fadeRise 1.1s var(--ease-cinematic) 1.12s forwards;
+    }
+
+    .welcome-ticket-shortcut {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(249, 228, 183, 0.09);
+      border: 1px solid rgba(249, 228, 183, 0.34);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      animation: fadeRise 1.15s var(--ease-cinematic) 1.04s forwards;
+      transition: transform 0.3s var(--ease-cinematic), border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .welcome-ticket-shortcut:hover {
+      transform: translateY(-1.5px);
+      border-color: rgba(249, 228, 183, 0.65);
+      background: rgba(249, 228, 183, 0.16);
+      box-shadow: 0 0 22px rgba(229, 190, 115, 0.28);
+    }
+
+    /* =====================================================================
+       LUXURY GOLDEN BOARDING PASS — AUS → IND (MARCH 2027 GIFT FOR SANJU)
+       ===================================================================== */
+    .ticket-gift-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ticket-unwrap-btn {
+      width: 100%;
+      max-width: 460px;
+      padding: 20px 24px;
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at top, rgba(249, 228, 183, 0.22), transparent 65%),
+        linear-gradient(135deg, rgba(32, 22, 48, 0.88), rgba(14, 18, 40, 0.92));
+      border: 1px solid rgba(249, 228, 183, 0.44);
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.5),
+        0 0 36px rgba(229, 190, 115, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-light);
+      transition: transform 0.35s var(--ease-cinematic), box-shadow 0.35s, border-color 0.35s;
+    }
+
+    .ticket-unwrap-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      border-color: rgba(249, 228, 183, 0.72);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.56), 0 0 46px rgba(249, 228, 183, 0.32);
+    }
+
+    .ticket-unwrap-btn .gift-icon {
+      font-size: 2rem;
+      display: inline-block;
+      animation: giftBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-4px) rotate(-5deg); }
+      55% { transform: translateY(-2px) rotate(5deg); }
+    }
+
+    .ticket-unwrap-btn .gift-title {
+      font-family: var(--font-script);
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    .ticket-unwrap-btn .gift-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rose-light);
+    }
+
+    .boarding-pass-wrap {
+      width: 100%;
+      max-width: 520px;
+      display: none;
+      transform-origin: center;
+    }
+
+    .boarding-pass-wrap.is-revealed {
+      display: block;
+      animation: ticketUnfold 0.72s var(--ease-cinematic) both;
+    }
+
+    @keyframes ticketUnfold {
+      from { opacity: 0; transform: translateY(22px) scale(0.92) rotate(-1.5deg); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .boarding-pass {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 90% 60% at 15% 0%, rgba(249, 228, 183, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse 80% 55% at 90% 100%, rgba(223, 154, 146, 0.18) 0%, transparent 55%),
+        linear-gradient(155deg, #1b1730 0%, #0d132b 52%, #1d1226 100%);
+      border: 1.5px solid rgba(249, 228, 183, 0.48);
+      box-shadow:
+        0 26px 75px rgba(0, 0, 0, 0.65),
+        0 0 50px rgba(229, 190, 115, 0.22),
+        inset 0 1px 0 rgba(255, 245, 222, 0.34);
+      overflow: hidden;
+    }
+
+    /* Gold foil shimmer sweep across the ticket */
+    .boarding-pass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 22%, rgba(249, 228, 183, 0.14) 48%, rgba(255, 255, 255, 0.22) 50%, rgba(223, 154, 146, 0.1) 52%, transparent 78%);
+      transform: translateX(-130%);
+      animation: shimmerSweep 5.2s ease-in-out 0.8s infinite;
+      pointer-events: none;
+    }
+
+    .bp-top {
+      padding: 20px 22px 18px;
+    }
+
+    .bp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .bp-airline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .bp-class-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(249, 228, 183, 0.22), rgba(223, 154, 146, 0.2));
+      border: 1px solid rgba(249, 228, 183, 0.4);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .bp-route {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .bp-city {
+      text-align: left;
+    }
+
+    .bp-city.right {
+      text-align: right;
+    }
+
+    .bp-code {
+      font-size: clamp(1.9rem, 7vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff8ec, var(--gold-light) 55%, var(--rose-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bp-country {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .bp-flight-path {
+      position: relative;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bp-flight-path svg {
+      width: 100%;
+      height: 44px;
+      overflow: visible;
+    }
+
+    .bp-plane-glide {
+      font-size: 1.25rem;
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translate(-50%, -58%);
+      filter: drop-shadow(0 0 10px rgba(249, 228, 183, 0.85));
+      animation: planeCruise 3.8s ease-in-out infinite;
+    }
+
+    @keyframes planeCruise {
+      0% { left: 8%; transform: translate(-50%, -18%) rotate(-12deg) scale(0.92); opacity: 0.4; }
+      18% { opacity: 1; }
+      50% { left: 50%; transform: translate(-50%, -102%) rotate(0deg) scale(1.1); opacity: 1; }
+      82% { opacity: 1; }
+      100% { left: 92%; transform: translate(-50%, -18%) rotate(12deg) scale(0.92); opacity: 0.4; }
+    }
+
+    .bp-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(6, 9, 24, 0.48);
+      border: 1px solid rgba(249, 228, 183, 0.16);
+    }
+
+    @media (min-width: 460px) {
+      .bp-meta-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .bp-field-label {
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .bp-field-value {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-white);
+      white-space: nowrap;
+    }
+
+    .bp-field-value.highlight {
+      color: var(--gold-light);
+    }
+
+    /* Perforated Tear-Off Line with Realistic Semicircular Notches */
+    .bp-perforation {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .bp-perforation::before {
+      content: '';
+      width: 100%;
+      border-top: 1.5px dashed rgba(249, 228, 183, 0.36);
+      margin: 0 18px;
+    }
+
+    .bp-notch {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #070b1a;
+      border: 1.5px solid rgba(249, 228, 183, 0.45);
+    }
+
+    .bp-notch.left { left: -12px; }
+    .bp-notch.right { right: -12px; }
+
+    /* Bottom Ticket Stub */
+    .bp-stub {
+      position: relative;
+      padding: 14px 22px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bp-message {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 7vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff8ec, var(--gold-light) 48%, var(--rose-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bp-submessage {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: var(--text-soft);
+      max-width: 380px;
+      line-height: 1.55;
+      text-wrap: balance;
+    }
+
+    .bp-barcode {
+      width: min(76%, 260px);
+      height: 28px;
+      margin: 4px 0 2px;
+      opacity: 0.72;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(249, 228, 183, 0.85) 0 2px,
+        transparent 2px 5px,
+        rgba(249, 228, 183, 0.55) 5px 8px,
+        transparent 8px 10px,
+        rgba(223, 154, 146, 0.8) 10px 11px,
+        transparent 11px 14px,
+        rgba(249, 228, 183, 0.75) 14px 17px,
+        transparent 17px 20px
+      );
+      border-radius: 2px;
+    }
+
+    /* Ink Stamp Slammed Onto Ticket When Confirmed */
+    .bp-stamp {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 2.5px solid #ee8c8f;
+      color: #f4b2ad;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: rgba(18, 10, 24, 0.62);
+      box-shadow: 0 0 20px rgba(238, 140, 143, 0.35);
+      transform: rotate(-12deg) scale(2.1);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .boarding-pass.is-stamped .bp-stamp {
+      animation: stampSlam 0.48s cubic-bezier(0.2, 0.9, 0.3, 1.25) forwards;
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: rotate(-18deg) scale(2.3); }
+      70% { opacity: 1; transform: rotate(-11deg) scale(0.94); }
+      100% { opacity: 0.96; transform: rotate(-12deg) scale(1); }
     }
 
     @keyframes fadeRise {
@@ -2044,6 +2427,11 @@
           </button>
         </div>
 
+        <button id="btn-welcome-ticket" class="welcome-ticket-shortcut" type="button">
+          <span>&#9992;&#65039;</span>
+          <span>A Surprise Gift Ticket For Sanju</span>
+        </button>
+
         <p class="welcome-hint">Best experienced with sound on &#10024;</p>
       </div>
     </section>
@@ -2192,6 +2580,84 @@
         </article>
         </div>
 
+        <!-- Luxury Interactive Flight Ticket Gift: Australia → India (March 2027) -->
+        <section class="ticket-gift-section" id="ticket-gift-section" aria-label="Special Flight Ticket Gift">
+          <button type="button" class="ticket-unwrap-btn" id="btn-unwrap-ticket">
+            <span class="gift-icon" aria-hidden="true">&#127873;</span>
+            <span class="gift-title">One Last Surprise For You, Sanju</span>
+            <span class="gift-sub">Tap to unwrap your March 2027 ticket &#9992;&#65039;</span>
+          </button>
+
+          <div class="boarding-pass-wrap" id="boarding-pass-wrap">
+            <div class="boarding-pass" id="boarding-pass">
+              <div class="bp-stamp" id="bp-stamp">Confirmed &#10003;</div>
+
+              <div class="bp-top">
+                <div class="bp-header">
+                  <span class="bp-airline">&#9992;&#65039; Love Airways &bull; Golden Pass</span>
+                  <span class="bp-class-badge">Forever First</span>
+                </div>
+
+                <div class="bp-route">
+                  <div class="bp-city">
+                    <div class="bp-code" id="ticket-from-code">AUS</div>
+                    <div class="bp-country" id="ticket-from-name">Australia</div>
+                  </div>
+
+                  <div class="bp-flight-path" aria-hidden="true">
+                    <svg viewBox="0 0 180 44" fill="none">
+                      <path d="M 8 34 Q 90 -8 172 34" stroke="rgba(249,228,183,0.46)" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round" />
+                      <circle cx="8" cy="34" r="3" fill="#f9e4b7" />
+                      <circle cx="172" cy="34" r="3" fill="#e8a598" />
+                    </svg>
+                    <span class="bp-plane-glide">&#9992;&#65039;</span>
+                  </div>
+
+                  <div class="bp-city right">
+                    <div class="bp-code" id="ticket-to-code">IND</div>
+                    <div class="bp-country" id="ticket-to-name">India</div>
+                  </div>
+                </div>
+
+                <div class="bp-meta-grid">
+                  <div>
+                    <div class="bp-field-label">Passenger</div>
+                    <div class="bp-field-value highlight" id="ticket-passenger">Sanju</div>
+                  </div>
+                  <div>
+                    <div class="bp-field-label">Departure</div>
+                    <div class="bp-field-value highlight" id="ticket-date">March 2027</div>
+                  </div>
+                  <div>
+                    <div class="bp-field-label">Flight</div>
+                    <div class="bp-field-value" id="ticket-flight">LOVE 2027</div>
+                  </div>
+                  <div>
+                    <div class="bp-field-label">Seat</div>
+                    <div class="bp-field-value" id="ticket-seat">Next to Me</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bp-perforation" aria-hidden="true">
+                <span class="bp-notch left"></span>
+                <span class="bp-notch right"></span>
+              </div>
+
+              <div class="bp-stub">
+                <h3 class="bp-message" id="ticket-message">I can't wait to see you, Sanju &#10084;&#65039;</h3>
+                <p class="bp-submessage" id="ticket-submessage">
+                  Counting every single mile from Australia to India — until screens finally turn into real hugs.
+                </p>
+                <div class="bp-barcode" aria-hidden="true"></div>
+                <button type="button" class="glow-btn" id="btn-confirm-ticket" style="padding:12px 26px; font-size:0.86rem; margin-top:4px;">
+                  <span id="confirm-ticket-label">Confirm My Boarding &#9992;&#65039;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- Joyful Interactive "Reasons I Love You" Jar -->
         <section class="reasons-box" aria-label="Reasons I Love You">
           <p class="reasons-eyebrow">A Little Jar of Reminders</p>
@@ -2260,9 +2726,9 @@
 
       // Opening Welcome Screen text
       welcome: {
-        eyebrow: "A Little Surprise For You",
+        eyebrow: "A Surprise For My Sanju",
         title: "Happy New Year 2027, My Love",
-        subtitle: "Miles apart, but close at heart.",
+        subtitle: "Miles apart, from Australia to India — but always close at heart.",
         buttonText: "Open Our 2026 Journey"
       },
 
@@ -2421,22 +2887,36 @@
       // Grand Finale Love Letter — customize every line to sound just like you!
       loveLetter: {
         date: "January 1, 2027",
-        greeting: "My Dearest Love,",
+        greeting: "My Dearest Sanju,",
         paragraphs: [
-          "As the clock strikes midnight and welcomes 2027, my heart is quietly traveling every single mile just to be right beside you. I miss you in the little moments more than words could ever say—in the morning coffee I wish we shared, the songs that remind me of your laugh, and the stillness at night when all I want is to hold you close.",
+          "As the clock strikes midnight and welcomes 2027, my heart is quietly traveling every single mile between India and Australia just to be right beside you. I miss you in the little moments more than words could ever say—in the morning coffee I wish we shared, the songs that remind me of your laugh, and the stillness at night when all I want is to hold you close.",
           "Thank you for being my constant throughout all of 2026. Through busy weeks, time zones, blurry video calls, and days when the distance felt a little too loud, your patience, warmth, and love never wavered. You turned a whole year of waiting into the sweetest chapter of my life.",
-          "Every single day I am counting down the hours until the distance finally shrinks to zero—until screens turn into real hugs, and goodbyes turn into staying. I promise you this: I will keep choosing you, cherishing you, and loving you harder with every sunrise 2027 brings.",
+          "And now we are finally counting down to March 2027—when that flight lands in India, screens turn into real hugs, and I finally get to hold you in my arms. I promise you this: I will keep choosing you, cherishing you, and loving you harder with every sunrise 2027 brings.",
           "Here is to our next year together—more unforgettable memories, more adventures side by side, and a love that keeps growing brighter than every firework in the sky."
         ],
         closing: "Forever missing you, forever yours,",
         signature: "Your Love",
-        ps: "P.S. Look up at the night sky tonight. Even from miles away, we are wishing on the very same stars."
+        ps: "P.S. Look up at the night sky tonight. Even from Australia to India, we are wishing on the very same stars."
       },
 
-      // Optional: Fill in your next meeting date (ISO format) to show a live countdown!
-      // Example: "2027-02-14T18:00:00" — Leave "" to hide the countdown.
-      nextMeetDate: "",
-      nextMeetLabel: "Until I hold you again",
+      // Special Flight Ticket Gift (Australia → India, March 2027)
+      flightTicket: {
+        fromCode: "AUS",
+        fromName: "Australia",
+        toCode: "IND",
+        toName: "India",
+        passenger: "Sanju",
+        date: "March 2027",
+        flight: "LOVE 2027",
+        seat: "Next to Me",
+        message: "I can't wait to see you, Sanju",
+        submessage: "Counting every mile from Australia to India — until screens finally turn into real hugs."
+      },
+
+      // Countdown to Sanju's arrival in March 2027 (update with the exact landing date/time!)
+      // Example: "2027-03-15T14:30:00"
+      nextMeetDate: "2027-03-01T00:00:00",
+      nextMeetLabel: "Until March 2027 \u2022 AUS \u2708\uFE0F IND",
 
       // Sweet messages that rotate when she clicks "Send a Hug"
       hugMessages: [
@@ -4002,6 +4482,76 @@
           setInterval(renderCountdown, 1000);
         }
       }
+
+      // --- Golden Boarding Pass Gift (AUS → IND, March 2027 for Sanju) ---
+      const ticketCfg = GIFT_CONFIG.flightTicket;
+      const btnUnwrapTicket = document.getElementById("btn-unwrap-ticket");
+      const boardingPassWrap = document.getElementById("boarding-pass-wrap");
+      const boardingPass = document.getElementById("boarding-pass");
+      const btnConfirmTicket = document.getElementById("btn-confirm-ticket");
+      const confirmTicketLabel = document.getElementById("confirm-ticket-label");
+      const btnWelcomeTicket = document.getElementById("btn-welcome-ticket");
+      const TICKET_KEY = "ny2027_ticket_stamped";
+
+      if (ticketCfg) {
+        document.getElementById("ticket-from-code").textContent = ticketCfg.fromCode;
+        document.getElementById("ticket-from-name").textContent = ticketCfg.fromName;
+        document.getElementById("ticket-to-code").textContent = ticketCfg.toCode;
+        document.getElementById("ticket-to-name").textContent = ticketCfg.toName;
+        document.getElementById("ticket-passenger").textContent = ticketCfg.passenger;
+        document.getElementById("ticket-date").textContent = ticketCfg.date;
+        document.getElementById("ticket-flight").textContent = ticketCfg.flight;
+        document.getElementById("ticket-seat").textContent = ticketCfg.seat;
+        document.getElementById("ticket-message").textContent = `${ticketCfg.message} \u2764\uFE0F`;
+        document.getElementById("ticket-submessage").textContent = ticketCfg.submessage;
+      }
+
+      function revealTicket(scrollIntoView = false) {
+        btnUnwrapTicket.style.display = "none";
+        boardingPassWrap.classList.add("is-revealed");
+        const rect = boardingPassWrap.getBoundingClientRect();
+        celebration.burstAt(fxW * 0.5, Math.max(fxH * 0.22, rect.top + 80));
+        spawnHeartShower(fxW * 0.5, Math.max(fxH * 0.35, rect.top + 120), 16);
+        playChime([392.0, 493.88, 587.33, 783.99, 1046.5], 0.048);
+        if (scrollIntoView) {
+          setTimeout(() => {
+            document.getElementById("ticket-gift-section").scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 260);
+        }
+      }
+
+      function syncTicketStamp() {
+        const stamped = Boolean(safeLoad(TICKET_KEY, false));
+        boardingPass.classList.toggle("is-stamped", stamped);
+        confirmTicketLabel.textContent = stamped
+          ? "See You in India, Sanju! \u2764\uFE0F"
+          : "Confirm My Boarding \u2708\uFE0F";
+      }
+      syncTicketStamp();
+
+      btnUnwrapTicket.addEventListener("click", () => {
+        revealTicket(true);
+        showToast("I can't wait to see you in India, Sanju! \u2708\uFE0F\u2764\uFE0F", 3400);
+      });
+
+      btnConfirmTicket.addEventListener("click", () => {
+        safeSave(TICKET_KEY, true);
+        boardingPass.classList.remove("is-stamped");
+        void boardingPass.offsetWidth;
+        syncTicketStamp();
+        celebration.burstAt(fxW * 0.28, fxH * 0.24);
+        setTimeout(() => celebration.burstAt(fxW * 0.72, fxH * 0.22), 200);
+        spawnHeartShower(fxW * 0.5, fxH * 0.6, 22);
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.052);
+        showToast("Best flight of 2027 confirmed, Sanju! \u2708\uFE0F\u2764\uFE0F", 3600);
+      });
+
+      // Welcome screen shortcut straight to Sanju's surprise boarding pass
+      btnWelcomeTicket.addEventListener("click", () => {
+        music.autoStart();
+        showScreen("finale");
+        revealTicket(true);
+      });
     })();
   </script>
 </body>
