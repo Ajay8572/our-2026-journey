@@ -2255,8 +2255,8 @@
          or paste a direct link to an MP3 file (e.g. "music/our-song.mp3").
        ===================================================================== */
     const GIFT_CONFIG = {
-      // Optional: Path or URL to a soft romantic MP3. Leave "" for built-in music box.
-      musicUrl: "",
+      // Path or URL to background music. Leave "" for built-in soft music box.
+      musicUrl: "music/across-the-blue.mp3",
 
       // Opening Welcome Screen text
       welcome: {
@@ -3044,6 +3044,7 @@
       const music = (() => {
         let isPlaying = false;
         let audioEl = null;
+        let fadeTimer = null;
         let audioCtx = null;
         let masterGain = null;
         let loopTimer = null;
@@ -3130,11 +3131,24 @@
             if (!audioEl) {
               audioEl = new Audio(customUrl);
               audioEl.loop = true;
-              audioEl.volume = 0.45;
+              audioEl.preload = "auto";
+              audioEl.volume = 0.05;
             }
+            clearInterval(fadeTimer);
             audioEl.play().then(() => {
               isPlaying = true;
               updateUI();
+              const targetVol = 0.55;
+              audioEl.volume = Math.min(audioEl.volume, 0.12);
+              fadeTimer = setInterval(() => {
+                if (!audioEl || audioEl.paused) {
+                  clearInterval(fadeTimer);
+                  return;
+                }
+                const nextVol = Math.min(targetVol, audioEl.volume + 0.03);
+                audioEl.volume = nextVol;
+                if (nextVol >= targetVol) clearInterval(fadeTimer);
+              }, 80);
             }).catch(() => {
               // Fallback gracefully to built-in music box if custom URL fails
               startSynth();
@@ -3165,6 +3179,7 @@
           isPlaying = false;
           updateUI();
           clearTimeout(loopTimer);
+          clearInterval(fadeTimer);
           if (audioEl && !audioEl.paused) {
             audioEl.pause();
           }
